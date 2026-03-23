@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharath | Software Developer Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+/* Mobile Menu */
+#mobile-menu {
+  transform: translateX(100%);
+  transition: 0.3s;
+}
+#mobile-menu.active {
+  transform: translateX(0);
+}
+
+/* Skills Tree */
+.tree ul {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.tree li {
+  list-style: none;
+  margin: 0 20px;
+  text-align: center;
+}
+.tree span {
+  background: #2563eb;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* Solar System */
+.solar {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: auto;
+}
+
+.sun {
+  width: 60px;
+  height: 60px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed white;
+  border-radius: 50%;
+  animation: spin linear infinite;
+}
+
+.planet {
+  width: 20px;
+  height: 20px;
+  background: cyan;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Course Labels */
+.label {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  background: rgba(0,0,0,0.6);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.orbit1 { width:120px;height:120px;top:100px;left:100px;animation-duration:5s;}
+.orbit2 { width:180px;height:180px;top:70px;left:70px;animation-duration:8s;}
+.orbit3 { width:240px;height:240px;top:40px;left:40px;animation-duration:12s;}
+.orbit4 { width:300px;height:300px;top:10px;left:10px;animation-duration:15s;}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 w-full bg-gray-900 shadow z-50">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between h-16 items-center">
+    <h1 class="text-xl font-bold text-blue-400">BHARATH</h1>
+
+    <div class="hidden md:flex gap-6 items-center">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+
+      <a href="resume.pdf" target="_blank"
+         class="bg-blue-500 px-4 py-2 rounded-full shadow hover:scale-105 transition">
+         Resume
+      </a>
+    </div>
+
+    <button id="menu-btn" class="md:hidden">☰</button>
+  </div>
+
+  <div id="mobile-menu" class="fixed right-0 top-0 h-full w-64 bg-gray-900 p-6">
+    <button id="close-btn">✖</button>
+    <div class="flex flex-col mt-10 gap-4">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+
+      <a href="resume2.pdf" target="_blank"
+         class="bg-blue-500 px-4 py-2 rounded text-center">
+         Resume
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-32 pb-20">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+
+    <div class="text-center md:text-left">
+      <h1 class="text-5xl font-bold mb-4">BHARATH</h1>
+      <p class="text-gray-300 mb-6">
+        Aspiring Software Developer | Data Analytics Enthusiast
+      </p>
+    </div>
+
+    <div class="mt-10 md:mt-0">
+      <img src="profile.jpeg" alt="Bharath Profile Photo"
+        class="w-64 h-64 object-cover rounded-full border-4 border-blue-500 shadow-lg">
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 text-center max-w-3xl mx-auto">
+  <h2 class="text-3xl font-bold mb-6">About Me</h2>
+
+  <p class="text-gray-300 leading-relaxed">
+    I am a dedicated BCA (Bachelor of Computer Applications) student with a strong interest in 
+    software development, data analytics, and web technologies.
+  </p>
+
+  <p class="text-gray-400 mt-4">
+    I have experience in Python, Java, and C, along with tools like Excel and MySQL.
+  </p>
+
+  <p class="text-gray-400 mt-4">
+    I am continuously improving my skills and working on projects to build a strong career in IT.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 text-center">
+  <h2 class="text-3xl font-bold mb-10">Skills </h2>
+
+  <div class="tree">
+    <ul>
+      <li>
+        <span>Programming</span>
+        <ul>
+          <li><span>C</span></li>
+          <li><span>Java</span></li>
+          <li><span>Python</span></li>
+        </ul>
+      </li>
+
+      <li>
+        <span>Tools</span>
+        <ul>
+          <li><span>Excel</span></li>
+          <li><span>MySQL</span></li>
+        </ul>
+      </li>
+
+      <li>
+        <span>Web</span>
+        <ul>
+          <li><span>HTML</span></li>
+          <li><span>CSS</span></li>
+          <li><span>JavaScript</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="py-20 text-center">
+  <h2 class="text-3xl font-bold mb-10">Courses</h2>
+
+  <div class="solar">
+    <div class="sun"></div>
+
+    <div class="orbit orbit1">
+      <div class="planet"><span class="label">Python</span></div>
+    </div>
+
+    <div class="orbit orbit2">
+      <div class="planet"><span class="label">Excel</span></div>
+    </div>
+
+    <div class="orbit orbit3">
+      <div class="planet"><span class="label">Data Analytics</span></div>
+    </div>
+
+    <div class="orbit orbit4">
+      <div class="planet"><span class="label">Prompt Eng</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="py-20 text-center">
+  <h2 class="text-3xl font-bold mb-10">Certificates</h2>
+
+  <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+    <a href="pdatabase.pdf" target="_blank"
+       class="bg-gray-800 p-6 rounded-xl shadow hover:scale-105 hover:bg-blue-600 transition">
+      Database & SQL Certificate
+    </a>
+
+    <a href="prompt.pdf" target="_blank"
+       class="bg-gray-800 p-6 rounded-xl shadow hover:scale-105 hover:bg-blue-600 transition">
+      Prompt Engineering Certificate
+    </a>
+
+    <a href="openai.pdf" target="_blank"
+       class="bg-gray-800 p-6 rounded-xl shadow hover:scale-105 hover:bg-blue-600 transition">
+      OpenAI GPT Models Certificate
+    </a>
+
+    <div class="bg-gray-700 p-6 rounded">
+      Data Analytics Certificate (Coming Soon)
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 text-center bg-gray-800">
+  <h2 class="text-3xl font-bold mb-10">Contact Me</h2>
+
+  <div class="flex justify-center gap-6">
+    <a href="https://www.linkedin.com/" target="_blank" class="bg-gray-700 px-6 py-3 rounded hover:bg-blue-600">LinkedIn</a>
+    <a href="https://github.com/" target="_blank" class="bg-gray-700 px-6 py-3 rounded hover:bg-gray-600">GitHub</a>
+  </div>
+
+  <p class="mt-6 text-gray-300">Email: bharathrohit2005@gmail.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 bg-black">
+  <p>© 2026 Bharath</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menu-btn');
+const closeBtn = document.getElementById('close-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+menuBtn.onclick = () => mobileMenu.classList.add('active');
+closeBtn.onclick = () => mobileMenu.classList.remove('active');
+</script>
+
+</body>
+</html>
